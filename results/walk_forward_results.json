@@ -1,86 +1,88 @@
 [
   {
     "window": 1,
-    "train_end_date": "2009-05-29",
-    "test_start_date": "2009-06-01",
-    "test_end_date": "2013-09-05",
-    "model": {
-      "mae": 271.84078865269373,
-      "rmse": 319.43377266818595,
-      "mape": 17.531240513516693,
-      "directional_accuracy": 45.302325581395344,
-      "n": 1075
+    "train_end_date": "2012-03-30",
+    "test_start_date": "2012-04-02",
+    "test_end_date": "2019-05-21",
+    "n": 1792,
+    "lstm_interval_coverage_80": 0.06138392857142857,
+    "models": {
+      "LSTM (Bi)": {
+        "mae": 8.839101052880446,
+        "rmse": 12.774733809311527,
+        "mape": 0.6740840699972945,
+        "directional_accuracy": 49.0481522956327,
+        "n": 1792
+      },
+      "LightGBM": {
+        "mae": 9.491937102018271,
+        "rmse": 13.40353756872055,
+        "mape": 0.7249617427927812,
+        "directional_accuracy": 50.0,
+        "n": 1792
+      },
+      "ARIMA(1,1,1)": {
+        "mae": 8.769053657383786,
+        "rmse": 12.707519553235315,
+        "mape": 0.6678207353561243,
+        "directional_accuracy": 48.26427771556551,
+        "n": 1792
+      },
+      "Naive persistence": {
+        "mae": 8.702956880841937,
+        "rmse": 12.663734309263988,
+        "mape": 0.6629529808158177,
+        "directional_accuracy": 46.02463605823068,
+        "n": 1792
+      }
     },
-    "naive": {
-      "mae": 11.962140000824395,
-      "rmse": 17.37085097696559,
-      "mape": 0.8379151123838549,
-      "directional_accuracy": 45.98880597014926,
-      "n": 1075
-    },
-    "model_beats_naive_mae": false
+    "beats_naive_mae": {
+      "LSTM (Bi)": false,
+      "LightGBM": false,
+      "ARIMA(1,1,1)": false
+    }
   },
   {
     "window": 2,
-    "train_end_date": "2013-09-05",
-    "test_start_date": "2013-09-06",
-    "test_end_date": "2017-12-13",
-    "model": {
-      "mae": 18.955721660615772,
-      "rmse": 23.357874819371034,
-      "mape": 1.5466255586486792,
-      "directional_accuracy": 50.883720930232556,
-      "n": 1075
-    },
-    "naive": {
-      "mae": 8.315997343325652,
-      "rmse": 11.518690094455856,
-      "mape": 0.6734333449511929,
-      "directional_accuracy": 48.462255358807084,
-      "n": 1075
-    },
-    "model_beats_naive_mae": false
-  },
-  {
-    "window": 3,
-    "train_end_date": "2017-12-13",
-    "test_start_date": "2017-12-14",
-    "test_end_date": "2022-03-24",
-    "model": {
-      "mae": 72.00462136213932,
-      "rmse": 90.4987605366935,
-      "mape": 4.206022310712976,
-      "directional_accuracy": 45.395348837209305,
-      "n": 1075
-    },
-    "naive": {
-      "mae": 10.757397022781038,
-      "rmse": 16.189982175518793,
-      "mape": 0.6623168088597359,
-      "directional_accuracy": 46.20431115276476,
-      "n": 1075
-    },
-    "model_beats_naive_mae": false
-  },
-  {
-    "window": 4,
-    "train_end_date": "2022-03-24",
-    "test_start_date": "2022-03-25",
+    "train_end_date": "2019-05-21",
+    "test_start_date": "2019-05-22",
     "test_end_date": "2026-07-07",
-    "model": {
-      "mae": 610.3919746140826,
-      "rmse": 903.0217737709811,
-      "mape": 17.718320695906456,
-      "directional_accuracy": 45.395348837209305,
-      "n": 1075
+    "n": 1792,
+    "lstm_interval_coverage_80": 0.025111607142857144,
+    "models": {
+      "LSTM (Bi)": {
+        "mae": 20.48302230473497,
+        "rmse": 36.4600456811256,
+        "mape": 0.8115161241333746,
+        "directional_accuracy": 49.57983193277311,
+        "n": 1792
+      },
+      "LightGBM": {
+        "mae": 21.189044937088347,
+        "rmse": 37.17582682007552,
+        "mape": 0.8394615529667894,
+        "directional_accuracy": 51.59663865546219,
+        "n": 1792
+      },
+      "ARIMA(1,1,1)": {
+        "mae": 20.484040126445933,
+        "rmse": 36.507546666265114,
+        "mape": 0.810074040630023,
+        "directional_accuracy": 48.4593837535014,
+        "n": 1792
+      },
+      "Naive persistence": {
+        "mae": 20.484040124075754,
+        "rmse": 36.50754666237337,
+        "mape": 0.8100740405069238,
+        "directional_accuracy": 48.17927170868347,
+        "n": 1792
+      }
     },
-    "naive": {
-      "mae": 25.403533783671097,
-      "rmse": 44.51931411296605,
-      "mape": 0.8457672159987674,
-      "directional_accuracy": 48.4171322160149,
-      "n": 1075
-    },
-    "model_beats_naive_mae": false
+    "beats_naive_mae": {
+      "LSTM (Bi)": true,
+      "LightGBM": false,
+      "ARIMA(1,1,1)": false
+    }
   }
 ]
