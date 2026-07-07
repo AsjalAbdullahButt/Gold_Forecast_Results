@@ -1,0 +1,86 @@
+[
+  {
+    "window": 1,
+    "train_end_date": "2009-05-29",
+    "test_start_date": "2009-06-01",
+    "test_end_date": "2013-09-05",
+    "model": {
+      "mae": 271.84078865269373,
+      "rmse": 319.43377266818595,
+      "mape": 17.531240513516693,
+      "directional_accuracy": 45.302325581395344,
+      "n": 1075
+    },
+    "naive": {
+      "mae": 11.962140000824395,
+      "rmse": 17.37085097696559,
+      "mape": 0.8379151123838549,
+      "directional_accuracy": 45.98880597014926,
+      "n": 1075
+    },
+    "model_beats_naive_mae": false
+  },
+  {
+    "window": 2,
+    "train_end_date": "2013-09-05",
+    "test_start_date": "2013-09-06",
+    "test_end_date": "2017-12-13",
+    "model": {
+      "mae": 18.955721660615772,
+      "rmse": 23.357874819371034,
+      "mape": 1.5466255586486792,
+      "directional_accuracy": 50.883720930232556,
+      "n": 1075
+    },
+    "naive": {
+      "mae": 8.315997343325652,
+      "rmse": 11.518690094455856,
+      "mape": 0.6734333449511929,
+      "directional_accuracy": 48.462255358807084,
+      "n": 1075
+    },
+    "model_beats_naive_mae": false
+  },
+  {
+    "window": 3,
+    "train_end_date": "2017-12-13",
+    "test_start_date": "2017-12-14",
+    "test_end_date": "2022-03-24",
+    "model": {
+      "mae": 72.00462136213932,
+      "rmse": 90.4987605366935,
+      "mape": 4.206022310712976,
+      "directional_accuracy": 45.395348837209305,
+      "n": 1075
+    },
+    "naive": {
+      "mae": 10.757397022781038,
+      "rmse": 16.189982175518793,
+      "mape": 0.6623168088597359,
+      "directional_accuracy": 46.20431115276476,
+      "n": 1075
+    },
+    "model_beats_naive_mae": false
+  },
+  {
+    "window": 4,
+    "train_end_date": "2022-03-24",
+    "test_start_date": "2022-03-25",
+    "test_end_date": "2026-07-07",
+    "model": {
+      "mae": 610.3919746140826,
+      "rmse": 903.0217737709811,
+      "mape": 17.718320695906456,
+      "directional_accuracy": 45.395348837209305,
+      "n": 1075
+    },
+    "naive": {
+      "mae": 25.403533783671097,
+      "rmse": 44.51931411296605,
+      "mape": 0.8457672159987674,
+      "directional_accuracy": 48.4171322160149,
+      "n": 1075
+    },
+    "model_beats_naive_mae": false
+  }
+]

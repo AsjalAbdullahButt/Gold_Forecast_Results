@@ -1,0 +1,115 @@
+# ==========================================================================
+# .gitignore — Gold Forecast Results
+# Blocks secrets, caches, and local cruft. Keeps source, data, reports, plots.
+# ==========================================================================
+
+# ----- Secrets / credentials (NEVER commit) -------------------------------
+.env
+.env.*
+*.env
+.envrc
+secrets.*
+*secret*
+*credentials*
+credentials.json
+*.key
+*.pem
+*.pfx
+*.p12
+*.keystore
+*.pkcs12
+config.local.*
+*.local.json
+.netrc
+.pgpass
+api_keys.*
+*.token
+*token*
+
+# ----- Python bytecode / caches -------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+.pyre/
+.pytype/
+cython_debug/
+
+# ----- Virtual environments -----------------------------------------------
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.virtualenv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ----- Packaging / build --------------------------------------------------
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+sdist/
+develop-eggs/
+.installed.cfg
+MANIFEST
+
+# ----- Jupyter / IPython --------------------------------------------------
+profile_default/
+ipython_config.py
+.jupyter/
+
+# ----- IDE / editors ------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.spyderproject
+.spyproject
+
+# ----- OS files -----------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ----- Logs / temp --------------------------------------------------------
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+tmp/
+temp/
+.cache/
+
+# ----- Coverage / test artifacts ------------------------------------------
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+nosetests.xml
+
+# NOTE: The following ARE intentionally committed (do not ignore):
+#   results/plots/*.png   -> forecast & validation images
+#   models/saved_models/  -> trained model weights (.pt) + scaler (.joblib)
+#   data/                 -> public financial series (no license/secret issues)

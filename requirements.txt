@@ -1,0 +1,14 @@
+# Core
+numpy>=2.0
+pandas>=2.2
+requests>=2.32
+scikit-learn>=1.5
+joblib>=1.4
+
+# Modelling — Bidirectional LSTM implemented in PyTorch (ships a Python 3.14
+# wheel; the evaluation code is framework-agnostic).
+torch>=2.9
+
+# Plotting / reporting
+matplotlib>=3.9
+tabulate>=0.9        # for pandas .to_markdown() in the reports

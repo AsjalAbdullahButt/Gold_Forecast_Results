@@ -1,0 +1,16 @@
+Date,Predicted_Gold,Type
+2026-07-08,3200.12,MODEL OUTPUT
+2026-07-09,3191.12,HEURISTIC (features held constant)
+2026-07-10,3188.23,HEURISTIC (features held constant)
+2026-07-13,3185.75,HEURISTIC (features held constant)
+2026-07-14,3183.53,HEURISTIC (features held constant)
+2026-07-15,3181.58,HEURISTIC (features held constant)
+2026-07-16,3179.88,HEURISTIC (features held constant)
+2026-07-17,3178.42,HEURISTIC (features held constant)
+2026-07-20,3177.19,HEURISTIC (features held constant)
+2026-07-21,3176.15,HEURISTIC (features held constant)
+2026-07-22,3175.29,HEURISTIC (features held constant)
+2026-07-23,3174.58,HEURISTIC (features held constant)
+2026-07-24,3173.99,HEURISTIC (features held constant)
+2026-07-27,3173.51,HEURISTIC (features held constant)
+2026-07-28,3173.12,HEURISTIC (features held constant)
