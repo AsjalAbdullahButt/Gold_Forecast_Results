@@ -12,3 +12,6 @@ torch>=2.9
 # Plotting / reporting
 matplotlib>=3.9
 tabulate>=0.9        # for pandas .to_markdown() in the reports
+
+# Web app (AURUM AI dashboard) — charts use Altair, which ships with Streamlit.
+streamlit>=1.58

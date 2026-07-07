@@ -100,6 +100,8 @@ pip install -r requirements.txt
 python src/data_pipeline.py   # 1️⃣  build & validate data/processed/gold_dataset.csv
 python src/train.py           # 2️⃣  walk-forward evaluation + final forecast model
 python src/forecast.py        # 3️⃣  next-day model output + labelled heuristic roll-forward
+
+streamlit run app.py          # 4️⃣  AURUM AI web dashboard (dark, gold-accented UI)
 ```
 
 > 💡 Review [`data/data_validation_report.md`](data/data_validation_report.md)
