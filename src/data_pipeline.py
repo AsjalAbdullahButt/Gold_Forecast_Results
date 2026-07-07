@@ -39,20 +39,15 @@ import pandas as pd
 import requests
 
 # --------------------------------------------------------------------------- #
-# Paths & configuration
+# Paths & configuration (single source of truth: src/config.py)
 # --------------------------------------------------------------------------- #
-ROOT = Path(__file__).resolve().parents[1]
-RAW_DIR = ROOT / "data" / "raw"
-PROCESSED_DIR = ROOT / "data" / "processed"
-VALIDATION_REPORT = ROOT / "data" / "data_validation_report.md"
-PLOTS_DIR = ROOT / "results" / "plots"
-
-for _d in (RAW_DIR, PROCESSED_DIR, PLOTS_DIR):
-    _d.mkdir(parents=True, exist_ok=True)
+from config import CFG, ROOT, RAW_DIR, PROCESSED_DIR, VALIDATION_REPORT, PLOTS_DIR
 
 # History start. Gold futures on Yahoo begin ~2005-06; the macro series begin
 # 2003. We keep everything and let the inner join trim to the common window.
-START = "2005-01-01"
+# NOTE: the gold series is COMEX gold *futures* (GC=F), not spot XAU/USD — a small
+# but real distinction (basis/roll) we label honestly throughout the project.
+START = CFG.start
 
 YAHOO_SERIES = {
     # column_prefix : yahoo_symbol

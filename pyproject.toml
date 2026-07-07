@@ -1,0 +1,20 @@
+[project]
+name = "aurum-ai-gold-forecasting"
+version = "1.0.0"
+description = "Honestly-evaluated gold price forecasting: Bi-LSTM vs. naive/ARIMA/LightGBM, zero leakage."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E402"]  # sys.path.insert before local imports is intentional in app/tests

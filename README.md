@@ -1,49 +1,59 @@
-# 🪙 Gold Price Forecasting — Honestly Evaluated
+<!-- README_RESULTS_PLACEHOLDER: numbers filled after full training run -->
+# 🪙 AURUM AI — Gold Price Forecasting, Honestly Evaluated
 
-An end-to-end pipeline that forecasts daily gold prices with a Bidirectional LSTM
-and — crucially — **measures itself against a naive baseline every single time**.
-The goal here is a *trustworthy* result, not an impressive-looking accuracy number.
+> An end-to-end pipeline that forecasts daily gold prices with a Bidirectional
+> LSTM **and measures itself against a naive baseline every single time.** The
+> goal is a *trustworthy* result, not an impressive-looking accuracy number — and
+> the honest finding is that on daily gold, **no model reliably beats “predict
+> tomorrow = today.”** We celebrate that transparency instead of hiding it.
 
-[![Python](https://img.shields.io/badge/Python-3.14-blue)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c)](https://pytorch.org/)
-[![License](https://img.shields.io/badge/License-MIT-green)](#-license)
+[![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.12-ee4c2c?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.58-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Tests](https://img.shields.io/badge/tests-12%20passing-2ea043)](tests/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Leakage](https://img.shields.io/badge/data%20leakage-none-2ea043)](#-why-you-can-trust-these-numbers)
 
 ---
 
 ## ✨ Highlights
 
-- 📥 **Automated data pipeline** — pulls gold, oil, USD index and three macro
-  drivers, cleans, merges and **validates** them before any modelling.
-- 🧠 **Macro-aware features** — real interest rates, inflation expectations and
-  market volatility (VIX), the factors gold is most reliably linked to.
-- 🔒 **No data leakage** — the scaler is fit on training data only, then applied
-  to the test set.
-- 📊 **Naive baseline everywhere** — every model result is printed next to a
-  random-walk persistence baseline (predict *tomorrow = today*).
-- 🧭 **Directional accuracy** — a first-class metric, because MAE/MAPE alone never
-  tell you whether the model got the up/down call right.
-- 🔁 **Walk-forward validation** — evaluated across 4 sequential market regimes,
-  not a single lucky split.
-- 🔮 **Honest forecasting** — the forecaster emits exactly one genuine model day;
-  anything beyond it is clearly labelled a heuristic, never dressed up as learned.
+- 📥 **Automated, resilient data pipeline** — gold, oil, USD index and three macro
+  drivers; auto-falls back from FRED to US Treasury / Yahoo when rate-limited;
+  **validates** every column before any modelling (and gates on it).
+- 🎯 **Returns, not levels** — the model predicts the next-day **log-return** and
+  reconstructs a price. This removes the level-extrapolation trap that made naive
+  price-regressors blow up in bull markets, and makes the naive comparison *fair*.
+- 🥊 **Four-way honest contest** — Bi-LSTM vs. **LightGBM** vs. **ARIMA(1,1,1)** vs.
+  **naive persistence**, all scored on the *same* test days.
+- 📈 **Calibrated uncertainty** — an 80% prediction interval from **MC-dropout +
+  return-residual noise**, and we *measure* whether it is actually calibrated.
+- 🔒 **Zero leakage** — scaler fit on train only; every feature is causal; the
+  deployable model is never scored. Enforced by unit tests.
+- 🔁 **Walk-forward validation** across 4 sequential market regimes, not one split.
+- 💎 **AURUM AI dashboard** — a premium dark/gold Streamlit app with interactive
+  Plotly charts, live inference, a what-if sensitivity simulator, downloads, and
+  honest banners everywhere.
 
 ---
 
 ## 📈 Results at a glance
 
-| Model | MAE | MAPE | Directional acc. | Beats naive? |
-|---|---|---|---|---|
-| 🧠 LSTM (walk-forward mean) | ~$243 | ~10% | ~47% | ❌ |
-| 🎯 **Naive persistence baseline** | **~$14** | **~0.75%** | **~47%** | — |
+<!-- RESULTS_TABLE_START -->
+_(populated by `python src/train.py` — see `results/metrics_report.md`)_
+<!-- RESULTS_TABLE_END -->
 
 > 🧾 **The honest takeaway:** daily gold prices are extremely close to a random
-> walk, so a one-day-persistence baseline is a very hard bar to clear — and the
-> LSTM does not clear it. That is the finding, reported plainly. A pipeline that
-> measures the right thing and tells the truth (even when the truth is "the model
-> doesn't help") is worth far more than an inflated headline.
+> walk, so a one-day-persistence baseline is a very hard bar to clear — and *three
+> independent methods* (a Bi-LSTM, gradient-boosted trees and ARIMA) all fail to
+> clear it. Directional accuracy hovers near 50% (a coin flip). Reporting this
+> plainly is worth more than any inflated headline. **The model’s useful output is
+> its calibrated interval, not its point.**
 
 Full numbers: [`results/metrics_report.md`](results/metrics_report.md) ·
 per-window detail: [`results/evaluation_log.md`](results/evaluation_log.md).
+
+![Walk-forward fit](results/plots/walk_forward_windows.png)
 
 ---
 
@@ -51,17 +61,15 @@ per-window detail: [`results/evaluation_log.md`](results/evaluation_log.md).
 
 | Series | Source | Notes |
 |---|---|---|
-| 🪙 Gold OHLCV | Yahoo Finance `GC=F` | COMEX gold futures, daily, through today |
+| 🪙 Gold OHLCV | Yahoo Finance `GC=F` | COMEX gold **futures** (not spot XAU/USD) |
 | 🛢️ Crude oil | Yahoo Finance `CL=F` | WTI front-month |
 | 💵 USD Index (DXY) | Yahoo Finance `DX-Y.NYB` | ICE US Dollar Index |
 | 📉 10Y real interest rate | FRED `DFII10` | *fallback:* US Treasury real yield curve |
 | 🔥 10Y inflation expectations | FRED `T10YIE` | *fallback:* Treasury nominal 10Y − real 10Y |
 | 😨 Market volatility (fear) | FRED `VIXCLS` | *fallback:* Yahoo `^VIX` |
 
-FRED occasionally rate-limits by IP; the pipeline **automatically falls back** to
-the equivalent primary source (US Treasury / Yahoo) and produces identical data.
-The merged dataset is validated — range checks, calendar-gap checks, NaN/inf
-checks — before modelling, and the checks act as a gate:
+The merged dataset is validated (range, calendar-gap, NaN/inf checks) before
+modelling, and the checks **gate** the pipeline:
 [`data/data_validation_report.md`](data/data_validation_report.md).
 
 ---
@@ -71,23 +79,25 @@ checks — before modelling, and the checks act as a gate:
 ```text
 Gold_Forecast_Results/
 ├── data/
-│   ├── raw/                        # untouched downloads
+│   ├── raw/                        # untouched downloads (cached)
 │   ├── processed/gold_dataset.csv  # cleaned, merged, validated dataset
 │   └── data_validation_report.md   # automated sanity checks + gate
 ├── src/
+│   ├── config.py                   # single source of truth (paths + hyper-params)
 │   ├── data_pipeline.py            # download → clean → merge → validate
-│   ├── feature_engineering.py      # leakage-free features (past info only)
-│   ├── evaluate.py                 # naive baseline + directional accuracy
-│   ├── train.py                    # LSTM + walk-forward validation
-│   └── forecast.py                 # model output vs. labelled heuristic
+│   ├── feature_engineering.py      # 19 causal features (returns, indicators, macro)
+│   ├── model.py                    # the (Bi)LSTM + windowing + MC-dropout (defined ONCE)
+│   ├── baselines.py                # naive · ARIMA · LightGBM
+│   ├── evaluate.py                 # metrics + directional accuracy
+│   ├── train.py                    # walk-forward, four-way contest, reports
+│   └── forecast.py                 # day-1 model output + labelled heuristic tail
+├── tests/test_pipeline.py          # 12 tests: leakage, metrics, features, round-trips
 ├── models/saved_models/            # gold_lstm.pt + scaler.joblib
-├── results/
-│   ├── plots/                      # validation, walk-forward, forecast
-│   ├── metrics_report.md           # model vs. naive, aggregate
-│   └── evaluation_log.md           # model vs. naive, per window
-├── notebooks/                      # optional exploration only
-├── README.md
-└── requirements.txt
+├── results/                        # metrics, logs, plots, forecast, walk-forward JSON
+├── app.py                          # AURUM AI Streamlit dashboard
+├── requirements.txt · requirements-dev.txt · pyproject.toml
+├── LICENSE · CONTRIBUTING.md · .env.example
+└── README.md
 ```
 
 ---
@@ -98,55 +108,90 @@ Gold_Forecast_Results/
 pip install -r requirements.txt
 
 python src/data_pipeline.py   # 1️⃣  build & validate data/processed/gold_dataset.csv
-python src/train.py           # 2️⃣  walk-forward evaluation + final forecast model
-python src/forecast.py        # 3️⃣  next-day model output + labelled heuristic roll-forward
+python src/train.py           # 2️⃣  walk-forward four-way contest + final forecast model
+python src/forecast.py        # 3️⃣  next-day model output (+80% interval) + heuristic tail
 
-streamlit run app.py          # 4️⃣  AURUM AI web dashboard (dark, gold-accented UI)
+streamlit run app.py          # 4️⃣  AURUM AI dashboard (dark, gold-accented, interactive)
+```
+
+```bash
+pytest -q                     # run the test suite (leakage / metrics / features)
 ```
 
 > 💡 Review [`data/data_validation_report.md`](data/data_validation_report.md)
 > after step 1 — it gates modelling. Raw downloads are cached in `data/raw/`;
-> delete them for a clean re-pull.
+> delete them for a clean re-pull. Every knob is overridable via env (`GOLD_*`)
+> or `.env` — see [`.env.example`](.env.example).
 
 ---
 
 ## 🧠 Model architecture
 
-A **Bidirectional LSTM** built in PyTorch:
+A **Bidirectional LSTM** (PyTorch), defined once in
+[`src/model.py`](src/model.py) and imported everywhere:
 
-- 2× stacked bidirectional LSTM layers (64 hidden units each)
-- Dropout (0.2) for regularisation
-- Dense head (32 → ReLU → 1)
-- Trained with Adam + early stopping on a held-out validation tail
+- Target = **next-day log-return**; price reconstructed as `Cₜ = Cₜ₋₁ · e^r̂`.
+- 2× stacked bidirectional LSTM (64 hidden/direction) → dropout → dense head.
+- Trained with Adam + early stopping on a held-out validation tail.
+- **StandardScaler fit on the training window only** (no leakage).
+- **Uncertainty** = MC-dropout (epistemic) ⊕ return-residual std (aleatoric,
+  the dominant term) → an 80% interval whose coverage we report.
 
 Walk-forward windows exist purely for **honest out-of-sample measurement**; a
-separate model, fit on *all* available data, is what gets saved for forecasting.
+separate model, fit on *all* data, is what gets saved for forecasting and is
+**never scored**.
 
 ---
 
-## 🔍 Reading the results honestly
+## 🔍 Why you can trust these numbers
 
-- 🎯 **Directional accuracy ~47–51%** across every model and window = a coin flip.
-- 📉 **2022–2026 window** is where the model struggles most visibly — it never
-  followed gold's run to ~$5,300 (see `results/plots/walk_forward_windows.png`),
-  the concrete cost of a model that regresses toward its training range in a new
-  regime.
-- 🔮 The **forecast** prints a next-day model value *and* says plainly not to trust
-  it: the honest point estimate for tomorrow is the naive value (= last close).
-
-If a future model version *does* beat the baseline — wonderful. It will be
-measured the same way, against the same baseline, and reported the same way
-whether the news is good or bad.
+| Guarantee | How it’s enforced |
+|---|---|
+| Scaler never sees test data | Fit on `data[:train_end]` only · `tests/…::test_scaler_fit_on_train_only` |
+| No feature looks ahead | Rolling/lag/causal-EWMA only · `…::test_feature_row_is_causal` |
+| No look-ahead in sequences | `…::test_sequences_do_not_leak_future` |
+| Deployable model isn’t scored | Trained on all data *after* walk-forward, used only to forecast |
+| Baseline always shown | Naive persistence reported next to every model, every window |
+| Reproducible | Fixed seeds; deterministic pipeline; pinned deps |
 
 ---
 
-## 📦 Requirements
+## 🖥️ The AURUM AI dashboard
 
-Python 3.14 · see [`requirements.txt`](requirements.txt) for pinned versions
-(numpy, pandas, scikit-learn, torch, matplotlib).
+Eight sections, premium dark/gold fintech styling:
+
+**Overview** (hero + honest verdict) · **Live Inference** (cached model, next-day
+prediction + latency) · **Dataset Explorer** (date filter, per-column stats, CSV
+export) · **Features** (definitions + correlation heatmap) · **Model** (architecture
++ trust guarantees) · **Walk-Forward** (interactive per-window metrics) ·
+**Forecast** (interval band + what-if sensitivity simulator + download) ·
+**Reports & Downloads** (verbatim markdown + one-click exports).
+
+---
+
+## 🧭 Limitations (read these)
+
+- **Not financial advice.** The point forecast does not reliably beat naive; do
+  not trade on it.
+- **Daily horizon is nearly unpredictable.** Macro drivers matter over *months*,
+  not the next day — which is exactly why the honest result is what it is.
+- **Days 2+ of the forecast are a heuristic**, not a learned multi-step model
+  (non-target features are held constant). They are labelled as such everywhere.
+- Gold series is **COMEX futures (GC=F)**, not spot XAU/USD (small basis/roll
+  differences).
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Weekly / monthly horizon where macro features may carry real signal.
+- [ ] Directional **classification** head (the metric that matters for trading).
+- [ ] More baselines (Theta, ETS) and a GARCH volatility model.
+- [ ] Quantile-loss training as an alternative to MC-dropout intervals.
+- [ ] Dockerfile + Streamlit Cloud deployment.
 
 ---
 
 ## 📜 License
 
-Released under the MIT License — feel free to use, adapt and build on it.
+MIT — see [`LICENSE`](LICENSE). **Not financial advice.**

@@ -233,3 +233,30 @@ def mc_dropout_predict(model: nn.Module, X: np.ndarray, device: torch.device,
 
 def get_device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
+# --------------------------------------------------------------------------- #
+# Deployed-model loading — the ONE place weights are turned back into a model,
+# imported by forecast.py and the Streamlit app so the architecture can never
+# drift out of sync with the saved checkpoint.
+# --------------------------------------------------------------------------- #
+def load_deployed(models_dir, map_location: str = "cpu"):
+    """Return ``(model, scalers, checkpoint_dict)`` for the deployed forecaster."""
+    import joblib
+    from pathlib import Path
+
+    models_dir = Path(models_dir)
+    ckpt = torch.load(models_dir / "gold_lstm.pt", map_location=map_location,
+                      weights_only=False)
+    cfg = ckpt.get("config", {})
+    model = GoldLSTM(
+        ckpt["n_features"],
+        hidden=cfg.get("hidden", 64),
+        layers=cfg.get("lstm_layers", 2),
+        dropout=cfg.get("dropout", 0.2),
+        bidirectional=cfg.get("bidirectional", True),
+    )
+    model.load_state_dict(ckpt["state_dict"])
+    model.eval()
+    scalers = joblib.load(models_dir / "scaler.joblib")
+    return model, scalers, ckpt
